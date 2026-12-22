@@ -1,6 +1,6 @@
-DATA FENCE COMPONENTS - END USER LICENSE AGREEMENT
+DOTNETFENCE COMPONENTS - END USER LICENSE AGREEMENT
 
-1. Grant. Data Fence Components ("Licensor") grants you a non-exclusive, non-transferable license to use DataFence Guardrails, DataFence AgentShield, DataFence RagGuard and DataFence OutputGuard (each a "Component" and together the "Software") in your applications, subject to this agreement.
+1. Grant. DotNetFence Components ("Licensor") grants you a non-exclusive, non-transferable license to use DotNetFence Guardrails, DotNetFence AgentShield, DotNetFence RagGuard and DotNetFence OutputGuard (each a "Component" and together the "Software") in your applications, subject to this agreement.
 
 Guardrails, AgentShield and RagGuard are paid Components and require a valid license after their trial. OutputGuard is free and does not require a license key, trial or activation.
 
@@ -40,4 +40,4 @@ RagGuard depends on the caller details, document chunks and metadata your applic
 
 17. Severability and entire agreement. If a provision is unenforceable, the rest remains in effect. This agreement is the entire agreement about the Software and replaces earlier understandings. Changes must be in writing.
 
-Copyright (c) Data Fence Components. All rights reserved.
+Copyright (c) DotNetFence Components. All rights reserved.

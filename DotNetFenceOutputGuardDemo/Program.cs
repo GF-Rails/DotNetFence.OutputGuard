@@ -1,5 +1,5 @@
-﻿// DataFenceComponents Copyright (c) 2026 All rights reserved.
-using DataFence.OutputGuard;
+﻿// DotNetFenceComponents Copyright (c) 2026 All rights reserved.
+using DotNetFence.OutputGuard;
 namespace Demo
 {
     class Program
@@ -11,9 +11,9 @@ namespace Demo
             while (true)
             {
                 Console.WriteLine("=========================================================");
-                Console.WriteLine("=========== DataFenceComponents.com Demo ================");
-                Console.WriteLine("[Licensing Status] " + DataFenceLicense.Status);
-                Console.WriteLine("[Version] " + DataFenceInfo.Description);
+                Console.WriteLine("=========== DotNetFenceComponents.com Demo ================");
+                Console.WriteLine("[Licensing Status] " + DotNetFenceLicense.Status);
+                Console.WriteLine("[Version] " + DotNetFenceInfo.Description);
                 Console.WriteLine("=========================================================");
                 Console.WriteLine("1. Quick Start (check a model answer before it is shown or parsed)");
                 Console.WriteLine("2. Size, characters, canary tokens and prompt leaks");
@@ -47,9 +47,9 @@ namespace Demo
         }
         static void About()
         {
-            Console.WriteLine(DataFenceInfo.Report());
-            Console.WriteLine("DataFence OutputGuard is a free component. No license key is needed.");
-            Console.WriteLine("Also from DataFenceComponents.com: RagGuard, Guardrails and AgentShield.");
+            Console.WriteLine(DotNetFenceInfo.Report());
+            Console.WriteLine("DotNetFence OutputGuard is a free component. No license key is needed.");
+            Console.WriteLine("Also from DotNetFenceComponents.com: RagGuard, Guardrails and AgentShield.");
             Console.WriteLine();
         }
     }

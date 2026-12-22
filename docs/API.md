@@ -1,10 +1,10 @@
-# DataFence OutputGuard API
+# DotNetFence OutputGuard API
 
-Copyright (c) 2026 DataFence. All rights reserved.
+Copyright (c) 2026 DotNetFence. All rights reserved.
 
 OutputGuard inspects a raw model response (plain text or JSON) after the model answers and before it is shown to a user or parsed into C# objects. It detects known patterns and reduces risk. It is deterministic and rule based, with no network calls during evaluation.
 
-Core public types are in the namespace `DataFence.OutputGuard`. The DI extension remains in `DataFence.OutputGuard.DependencyInjection`, but is compiled into `DataFence.OutputGuard.dll`.
+Core public types are in the namespace `DotNetFence.OutputGuard`. The DI extension remains in `DotNetFence.OutputGuard.DependencyInjection`, but is compiled into `DotNetFence.OutputGuard.dll`.
 
 ## Options are fixed at construction
 
@@ -42,7 +42,7 @@ One instance is safe for concurrent use. Blocked content returns `Decision.Block
 
 ### ClaimsPrincipal extensions
 
-Import `DataFence.OutputGuard` to pass a `ClaimsPrincipal? user` directly in place of `OutputContext` to each method above, including the `JsonTypeInfo<T>` variants (place `user` after `typeInfo`). These are extension methods; existing context calls and untyped null context arguments retain their existing resolution. Async variants accept `CancellationToken cancellationToken = default` after the user. A typed null or anonymous principal is anonymous. The extensions use `OutputContext.FromPrincipal`; use an explicit context to supply a correlation id, session id or properties.
+Import `DotNetFence.OutputGuard` to pass a `ClaimsPrincipal? user` directly in place of `OutputContext` to each method above, including the `JsonTypeInfo<T>` variants (place `user` after `typeInfo`). These are extension methods; existing context calls and untyped null context arguments retain their existing resolution. Async variants accept `CancellationToken cancellationToken = default` after the user. A typed null or anonymous principal is anonymous. The extensions use `OutputContext.FromPrincipal`; use an explicit context to supply a correlation id, session id or properties.
 
 The stages run in this order: bounds and normalization, prompt and canary leak, links and active content, personal data and secrets, your optional policy, audit. A block stops the pipeline after the current stage. Timeouts and internal errors fail closed.
 
@@ -275,7 +275,7 @@ OutputGuard-generated audit events never carry the raw response text or matched 
 |---|---|---|---|---|
 | `FromPrincipal` (static) | `ClaimsPrincipal? user`, `string? correlationId = null` | `OutputContext` | none | Builds a context from a signed-in user. `UserId` comes from the name identifier claim (or the name) and is null for an anonymous or null principal. The correlation id is kept. |
 
-### DataFenceUser
+### DotNetFenceUser
 
 Builds a `ClaimsPrincipal` for a customer whose own user type is not already a `ClaimsPrincipal`. It stores nothing. Pass the result directly to an evaluation, or to `OutputContext.FromPrincipal` when you need an explicit context.
 
@@ -283,7 +283,7 @@ Builds a `ClaimsPrincipal` for a customer whose own user type is not already a `
 |---|---|---|---|---|
 | `Create` (static) | `string? userId = null`, `string? tenantId = null`, `IEnumerable<string>? roles = null` | `ClaimsPrincipal` | none | Creates the principal. A null, empty or blank `userId` gives an anonymous principal with no claims. Otherwise the user is signed in, with name and name identifier claims set to `userId`, a `TenantId` claim when `tenantId` is not blank, and one role claim for each entry in `roles`. |
 
-`DataFenceClaims.TenantId` is the constant for the `TenantId` claim name.
+`DotNetFenceClaims.TenantId` is the constant for the `TenantId` claim name.
 
 ### AuditLog
 
@@ -316,7 +316,7 @@ The `AuditEntry` objects returned by `AuditLog.Read`, `Find`, `Get`, `First` and
 |---|---|---|---|
 | `Number` | `long` | none | The sequence number of the entry, starting at 1. |
 | `TimeUtc` | `DateTimeOffset` | none | When the event happened. |
-| `Component` | `string` | none | The DataFence component that wrote the event. |
+| `Component` | `string` | none | The DotNetFence component that wrote the event. |
 | `Type` | `string` | none | What happened. |
 | `CallerId` | `string` | none | The signed-in user as written to the log, or `anonymous`. |
 | `CorrelationId` | `string` | none | The same value for every event from one call. |
@@ -332,9 +332,9 @@ OutputGuard-generated events do not carry response text or matched values. Calle
 
 ## Dependency injection
 
-The methods are extension methods on `IServiceCollection` in the static class `OutputGuardServiceCollectionExtensions` (namespace `DataFence.OutputGuard.DependencyInjection`). They are included in `DataFence.OutputGuard.dll`; a separate DI DLL is no longer distributed. NuGet declares the Microsoft abstractions dependency for the selected target framework, but does not bundle Microsoft assemblies.
+The methods are extension methods on `IServiceCollection` in the static class `OutputGuardServiceCollectionExtensions` (namespace `DotNetFence.OutputGuard.DependencyInjection`). They are included in `DotNetFence.OutputGuard.dll`; a separate DI DLL is no longer distributed. NuGet declares the Microsoft abstractions dependency for the selected target framework, but does not bundle Microsoft assemblies.
 
-Direct-DLL users whose host does not already provide `Microsoft.Extensions.DependencyInjection.Abstractions` should run `dotnet add package Microsoft.Extensions.DependencyInjection.Abstractions --version 8.0.2` for .NET 8 or `dotnet add package Microsoft.Extensions.DependencyInjection.Abstractions --version 10.0.12` for .NET 10. When upgrading from a release with a separate DI DLL, rebuild against the new release and remove the manual reference to `DataFence.OutputGuard.DependencyInjection.dll`; the namespace and extension method names remain unchanged.
+Direct-DLL users whose host does not already provide `Microsoft.Extensions.DependencyInjection.Abstractions` should run `dotnet add package Microsoft.Extensions.DependencyInjection.Abstractions --version 8.0.2` for .NET 8 or `dotnet add package Microsoft.Extensions.DependencyInjection.Abstractions --version 10.0.12` for .NET 10. When upgrading from a release with a separate DI DLL, rebuild against the new release and remove the manual reference to `DotNetFence.OutputGuard.DependencyInjection.dll`; the namespace and extension method names remain unchanged.
 
 | Method | Parameters | Return Type | Throws | Description |
 |---|---|---|---|---|
@@ -365,12 +365,12 @@ Public constructors and convenience methods that are not listed in the earlier s
 | `DelegateAuditLog.Write` | `AuditEvent auditEvent` | `void` | delegate exception | Sends the event to the synchronous delegate. |
 | `DelegateAuditLog.WriteAsync` | `AuditEvent auditEvent`, `CancellationToken cancellationToken = default` | `ValueTask` | delegate exception | Sends the event to the asynchronous delegate when present; otherwise calls the synchronous delegate. |
 | `NullAuditLog.Write` | `AuditEvent auditEvent` | `void` | none | Discards the event. |
-| `DataFenceUser.Create` | `string? userId = null`, `string? tenantId = null`, `IEnumerable<string>? roles = null` | `ClaimsPrincipal` | none | Creates an anonymous principal for a blank user ID, or a signed-in principal with name, name identifier, optional tenant and role claims. |
-| `DataFenceInfo.Report` | none | `string` | none | Returns product, version, company, copyright, runtime, license status and loaded component library versions. |
-| `DataFenceLicense.Tag` | `string message` | `string` | none | Returns `message` unchanged. |
-| `DataFenceLicense.TryActivate` | `string licenseKey`, `out string message` | `bool` | none | No-op activation for the free component. Always returns `true` and writes a no-key-needed message. |
-| `DataFenceLicense.TryDeactivate` | `string licenseKey`, `out string message` | `bool` | none | No-op deactivation for the free component. Always returns `true` and writes a no-key-needed message. |
-| `DataFenceLicense.TryDeactivate` | `out string message` | `bool` | none | Parameterless deactivation overload for the free component. Always returns `true` and writes a no-key-needed message. |
+| `DotNetFenceUser.Create` | `string? userId = null`, `string? tenantId = null`, `IEnumerable<string>? roles = null` | `ClaimsPrincipal` | none | Creates an anonymous principal for a blank user ID, or a signed-in principal with name, name identifier, optional tenant and role claims. |
+| `DotNetFenceInfo.Report` | none | `string` | none | Returns product, version, company, copyright, runtime, license status and loaded component library versions. |
+| `DotNetFenceLicense.Tag` | `string message` | `string` | none | Returns `message` unchanged. |
+| `DotNetFenceLicense.TryActivate` | `string licenseKey`, `out string message` | `bool` | none | No-op activation for the free component. Always returns `true` and writes a no-key-needed message. |
+| `DotNetFenceLicense.TryDeactivate` | `string licenseKey`, `out string message` | `bool` | none | No-op deactivation for the free component. Always returns `true` and writes a no-key-needed message. |
+| `DotNetFenceLicense.TryDeactivate` | `out string message` | `bool` | none | Parameterless deactivation overload for the free component. Always returns `true` and writes a no-key-needed message. |
 
 ## Enums
 
@@ -427,18 +427,18 @@ The public constants are in `RuleCodes`. See the README for their descriptions a
 
 | Member | Type | Description |
 |---|---|---|
-| DataFenceInfo.Product | string | The product name. |
-| DataFenceInfo.Version | string | The product version. |
-| DataFenceInfo.Company | string | The company that publishes the product. |
-| DataFenceInfo.Copyright | string | The copyright statement. |
-| DataFenceInfo.Runtime | string | The .NET runtime the application runs on. |
-| DataFenceInfo.LicenseStatus | string | The license status as text. |
-| DataFenceInfo.Description | string | One line that identifies the build. |
-| DataFenceInfo.Report() | string | A text report for support. |
-| DataFenceLicense.Status | LicenseStatus | The license status. Always `Licensed`. |
-| DataFenceLicense.IsLicensed | bool | Always `true`. |
-| DataFenceLicense.LicenseSummary | string? | Always `null`; the free component has no license key. |
-| DataFenceLicense.TrialNotice | string? | Always `null`; the free component has no trial. |
+| DotNetFenceInfo.Product | string | The product name. |
+| DotNetFenceInfo.Version | string | The product version. |
+| DotNetFenceInfo.Company | string | The company that publishes the product. |
+| DotNetFenceInfo.Copyright | string | The copyright statement. |
+| DotNetFenceInfo.Runtime | string | The .NET runtime the application runs on. |
+| DotNetFenceInfo.LicenseStatus | string | The license status as text. |
+| DotNetFenceInfo.Description | string | One line that identifies the build. |
+| DotNetFenceInfo.Report() | string | A text report for support. |
+| DotNetFenceLicense.Status | LicenseStatus | The license status. Always `Licensed`. |
+| DotNetFenceLicense.IsLicensed | bool | Always `true`. |
+| DotNetFenceLicense.LicenseSummary | string? | Always `null`; the free component has no license key. |
+| DotNetFenceLicense.TrialNotice | string? | Always `null`; the free component has no trial. |
 
 ## OutputGuardDefaults
 

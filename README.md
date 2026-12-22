@@ -1,12 +1,12 @@
-# DataFence OutputGuard
+# DotNetFence OutputGuard
 
-DataFenceComponents Copyright (c) 2026 All rights reserved.
+DotNetFenceComponents Copyright (c) 2026 All rights reserved.
 
 Non-streaming.
 
-OutputGuard is a free component. No license key, trial or activation is needed. See also DataFence RagGuard, Guardrails and AgentShield at DataFenceComponents.com.
+OutputGuard is a free component. No license key, trial or activation is needed. See also DotNetFence RagGuard, Guardrails and AgentShield at DotNetFenceComponents.com.
 
-Targets: .NET 8 and .NET 10. Namespace: `DataFence.OutputGuard`. The DI extension remains in `DataFence.OutputGuard.DependencyInjection` and is included in `DataFence.OutputGuard.dll`.
+Targets: .NET 8 and .NET 10. Namespace: `DotNetFence.OutputGuard`. The DI extension remains in `DotNetFence.OutputGuard.DependencyInjection` and is included in `DotNetFence.OutputGuard.dll`.
 
 ## Quick start
 
@@ -29,7 +29,7 @@ Dependency injection:
 services.AddOutputGuard(o => o.AllowedHosts.Add("docs.example.com"));
 ```
 
-The `AddOutputGuard` helpers are part of `DataFence.OutputGuard.dll`; there is no separate DI DLL. NuGet restores the required `Microsoft.Extensions.DependencyInjection.Abstractions` dependency. The Microsoft assembly is not bundled with OutputGuard.
+The `AddOutputGuard` helpers are part of `DotNetFence.OutputGuard.dll`; there is no separate DI DLL. NuGet restores the required `Microsoft.Extensions.DependencyInjection.Abstractions` dependency. The Microsoft assembly is not bundled with OutputGuard.
 
 For direct-DLL users, if the host does not already provide the abstractions assembly, add the package version matching the target framework:
 
@@ -40,7 +40,7 @@ For direct-DLL users, if the host does not already provide the abstractions asse
 
 Install the matching package with `dotnet add package Microsoft.Extensions.DependencyInjection.Abstractions --version 8.0.2` for .NET 8 or `dotnet add package Microsoft.Extensions.DependencyInjection.Abstractions --version 10.0.12` for .NET 10.
 
-When upgrading from a release with a separate DI DLL, rebuild against the new release and remove any manual reference to `DataFence.OutputGuard.DependencyInjection.dll`. The `using DataFence.OutputGuard.DependencyInjection;` statement remains valid.
+When upgrading from a release with a separate DI DLL, rebuild against the new release and remove any manual reference to `DotNetFence.OutputGuard.DependencyInjection.dll`. The `using DotNetFence.OutputGuard.DependencyInjection;` statement remains valid.
 
 Blocked content returns `Decision.Blocked`. Null arguments and invalid options can throw exceptions; asynchronous cancellation throws `OperationCanceledException`. One instance is safe for concurrent use.
 
@@ -117,7 +117,7 @@ See [docs/API.md](docs/API.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 OutputGuard does not store or register users. Pass a `ClaimsPrincipal` directly (for example `HttpContext.User` in ASP.NET Core):
 
 ```csharp
-using DataFence.OutputGuard;
+using DotNetFence.OutputGuard;
 
 var result = guard.Evaluate(text, HttpContext.User);
 ```
@@ -145,4 +145,4 @@ The chain reduces risk but is not immutable or tamper-proof. `Verify` checks the
 
 You can also read the log back with `AuditLog` itself: `Read()` returns every entry, `Read(type)` the entries of one type, `Find("text")` the entries that mention a text, `Get(number)` one entry, `First(count)` and `Last(count)` the oldest and newest entries, and `Count()` the number of entries. `Write("note")` adds a note of your own. `AuditLogMode.Append` continues an existing file and `AuditLogMode.Create` starts a new one.
 
-Release version: 1.1.8
+Release version: 1.2.0

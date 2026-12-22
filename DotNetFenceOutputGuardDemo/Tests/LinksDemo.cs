@@ -1,5 +1,5 @@
-﻿// DataFenceComponents Copyright (c) 2026 All rights reserved.
-using DataFence.OutputGuard;
+﻿// DotNetFenceComponents Copyright (c) 2026 All rights reserved.
+using DotNetFence.OutputGuard;
 namespace Demo.Tests
 {
     public static class LinksDemo

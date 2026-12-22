@@ -1,6 +1,6 @@
-﻿// DataFenceComponents Copyright (c) 2026 All rights reserved.
+﻿// DotNetFenceComponents Copyright (c) 2026 All rights reserved.
 using System.Security.Claims;
-using DataFence.OutputGuard;
+using DotNetFence.OutputGuard;
 
 namespace Demo.Tests
 {
@@ -9,14 +9,14 @@ namespace Demo.Tests
     {
         // A signed-in caller. In a real web application you pass the signed-in user directly:
         //     var user = HttpContext.User;
-        // and, when your user is not a ClaimsPrincipal yet, you convert it with DataFenceUser.Create(userId, tenantId, roles).
+        // and, when your user is not a ClaimsPrincipal yet, you convert it with DotNetFenceUser.Create(userId, tenantId, roles).
         public static ClaimsPrincipal GetUser(string name, string? tenant = null, string? role = null, string? classification = null)
         {
             var claims = new List<Claim>();
             claims.Add(new Claim(ClaimTypes.Name, name));
             if (tenant is not null)
             {
-                claims.Add(new Claim(DataFenceClaims.TenantId, tenant));
+                claims.Add(new Claim(DotNetFenceClaims.TenantId, tenant));
             }
             if (role is not null)
             {

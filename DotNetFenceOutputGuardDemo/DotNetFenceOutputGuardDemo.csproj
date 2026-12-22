@@ -6,7 +6,7 @@
 	<Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-	<Reference Include="DataFence.OutputGuard"><HintPath>..\DLL\net8.0\DataFence.OutputGuard.dll</HintPath></Reference>
+	<Reference Include="DotNetFence.OutputGuard"><HintPath>..\DLL\net8.0\DotNetFence.OutputGuard.dll</HintPath></Reference>
 	<PackageReference Include="System.Management" Version="10.0.13" />
 	<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.1" />
   </ItemGroup>

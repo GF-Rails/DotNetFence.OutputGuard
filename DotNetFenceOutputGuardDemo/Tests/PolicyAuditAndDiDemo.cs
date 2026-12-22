@@ -1,6 +1,6 @@
-﻿// DataFenceComponents Copyright (c) 2026 All rights reserved.
-using DataFence.OutputGuard;
-using DataFence.OutputGuard.DependencyInjection;
+﻿// DotNetFenceComponents Copyright (c) 2026 All rights reserved.
+using DotNetFence.OutputGuard;
+using DotNetFence.OutputGuard.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection;
 namespace Demo.Tests
 {

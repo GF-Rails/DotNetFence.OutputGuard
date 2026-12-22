@@ -1,12 +1,12 @@
-# DataFence OutputGuard Architecture
+# DotNetFence OutputGuard Architecture
 
-Copyright (c) 2026 DataFence. All rights reserved.
+Copyright (c) 2026 DotNetFence. All rights reserved.
 
 ## Design
 
 - OutputGuard is a deterministic, rule-based, in-process library for inspecting a raw model response before it is shown or parsed.
 - Evaluation uses no model, database or network code. License activation is outside evaluation and this component is always licensed.
-- Core types live in `DataFence.OutputGuard`; DI registration helpers retain the `DataFence.OutputGuard.DependencyInjection` namespace and are compiled into the core assembly.
+- Core types live in `DotNetFence.OutputGuard`; DI registration helpers retain the `DotNetFence.OutputGuard.DependencyInjection` namespace and are compiled into the core assembly.
 - `OutputGuard` is independent of the RagGuard, Guardrails and AgentShield components.
 - `OutputGuardOptions` are validated and copied into an internal guard copy at construction. Later changes to the source options object have no effect.
 - `OutputGuard` is safe for concurrent evaluation and stores no per-request mutable state.
@@ -16,7 +16,7 @@ Copyright (c) 2026 DataFence. All rights reserved.
 
 | Project | Responsibility |
 |---|---|
-| `DataFence.OutputGuard` | Core guard, stages, JSON handling, models, options, auditing, licensing and `AddOutputGuard` registrations. |
+| `DotNetFence.OutputGuard` | Core guard, stages, JSON handling, models, options, auditing, licensing and `AddOutputGuard` registrations. |
 | `Tests` | Unit and integration coverage. |
 | `Demo` | Console examples. |
 
@@ -57,16 +57,16 @@ The default sink is `NullAuditLog`. A custom `IAuditLog` receives finding and de
 
 ## Users
 
-OutputGuard has no user store. `OutputContext` carries caller details supplied by the application. `OutputContext.FromPrincipal` derives `UserId` from the name identifier or name claim. `DataFenceUser` creates a `ClaimsPrincipal` for applications whose own user identity is not already one of those types.
+OutputGuard has no user store. `OutputContext` carries caller details supplied by the application. `OutputContext.FromPrincipal` derives `UserId` from the name identifier or name claim. `DotNetFenceUser` creates a `ClaimsPrincipal` for applications whose own user identity is not already one of those types.
 
 Audit caller IDs are hashed by default: HMAC-SHA256 with `AuditCallerIdKey` when a key is configured, or plain SHA-256 otherwise. Raw mode is optional.
 
 ## Dependency injection
 
-`AddOutputGuard` is compiled into `DataFence.OutputGuard.dll` and registers a singleton `OutputGuard` and singleton `OutputGuardOptions`. A registered `IAuditLog` is copied into the default options. The optional configure action runs once when `OutputGuardOptions` is first resolved; changing configuration after the container is built does not change the existing guard's copied options. There are no hosted-service registrations. The main assembly depends on `Microsoft.Extensions.DependencyInjection.Abstractions` (8.0.2 for net8.0 and 10.0.12 for net10.0); these Microsoft assemblies are external and are never bundled. Direct-DLL hosts must supply the matching package if the host does not already provide it. Upgrading from a release with a separate DI DLL requires rebuilding and removing the manual reference to that DLL.
+`AddOutputGuard` is compiled into `DotNetFence.OutputGuard.dll` and registers a singleton `OutputGuard` and singleton `OutputGuardOptions`. A registered `IAuditLog` is copied into the default options. The optional configure action runs once when `OutputGuardOptions` is first resolved; changing configuration after the container is built does not change the existing guard's copied options. There are no hosted-service registrations. The main assembly depends on `Microsoft.Extensions.DependencyInjection.Abstractions` (8.0.2 for net8.0 and 10.0.12 for net10.0); these Microsoft assemblies are external and are never bundled. Direct-DLL hosts must supply the matching package if the host does not already provide it. Upgrading from a release with a separate DI DLL requires rebuilding and removing the manual reference to that DLL.
 
 ## Licensing
 
-OutputGuard is a free component. `DataFenceLicense.Status` is always `Licensed`, activation and deactivation are no-ops, and evaluation has no license network call.
+OutputGuard is a free component. `DotNetFenceLicense.Status` is always `Licensed`, activation and deactivation are no-ops, and evaluation has no license network call.
 
 See [API.md](API.md) for public signatures and defaults.
