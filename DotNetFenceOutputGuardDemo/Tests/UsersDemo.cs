@@ -1,4 +1,5 @@
 ﻿// DotNetFence Components Copyright (c) 2026 All rights reserved.
+using System.Security.Claims;
 using DotNetFence.OutputGuard;
 namespace Demo.Tests
 {
@@ -43,11 +44,14 @@ namespace Demo.Tests
             Console.WriteLine();
 
             Console.WriteLine("3. (approved) A signed-in user from a ClaimsPrincipal");
-            // API: OutputGuard, OutputContext, OutputFinding, OutputContext.FromPrincipal, OutputContext.UserId, Evaluate, OutputEvaluationResult.Decision, OutputEvaluationResult.SanitizedText, OutputEvaluationResult.Findings, OutputFinding.RuleCode, OutputFinding.Message
-            // Converts the ClaimsPrincipal of your application, such as HttpContext.User.
+            // API: OutputGuard, ClaimsPrincipal, ClaimsIdentity, Claim, OutputContext, OutputFinding, OutputContext.FromPrincipal, OutputContext.UserId, Evaluate, OutputEvaluationResult.Decision, OutputEvaluationResult.SanitizedText, OutputEvaluationResult.Findings, OutputFinding.RuleCode, OutputFinding.Message
+            // Builds a sample principal; in your app, use the existing ClaimsPrincipal, such as HttpContext.User.
             // Approved: the answer has no finding, so it passes. The UserId is taken from the user.
 
-            var user3 = DemoOnly.GetUser("ann");
+            var claims3 = new List<Claim>();
+            claims3.Add(new Claim(ClaimTypes.Name, "ann"));
+            var identity3 = new ClaimsIdentity(claims3, "demo");
+            var user3 = new ClaimsPrincipal(identity3);
             var context3 = OutputContext.FromPrincipal(user3, "users-3");
 
             var result3 = guard.Evaluate("Your order shipped yesterday.", context3);
