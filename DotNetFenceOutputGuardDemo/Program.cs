@@ -1,4 +1,4 @@
-﻿// DotNetFenceComponents Copyright (c) 2026 All rights reserved.
+﻿// DotNetFence Components Copyright (c) 2026 All rights reserved.
 using DotNetFence.OutputGuard;
 namespace Demo
 {
@@ -11,7 +11,7 @@ namespace Demo
             while (true)
             {
                 Console.WriteLine("=========================================================");
-                Console.WriteLine("=========== DotNetFenceComponents.com Demo ================");
+                Console.WriteLine("=========== DotNetFence.com Demo ================");
                 Console.WriteLine("[Licensing Status] " + DotNetFenceLicense.Status);
                 Console.WriteLine("[Version] " + DotNetFenceInfo.Description);
                 Console.WriteLine("=========================================================");
@@ -49,7 +49,7 @@ namespace Demo
         {
             Console.WriteLine(DotNetFenceInfo.Report());
             Console.WriteLine("DotNetFence OutputGuard is a free component. No license key is needed.");
-            Console.WriteLine("Also from DotNetFenceComponents.com: RagGuard, Guardrails and AgentShield.");
+            Console.WriteLine("Also from DotNetFence.com: RagGuard, Guardrails and AgentShield.");
             Console.WriteLine();
         }
     }

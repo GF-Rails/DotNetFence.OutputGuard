@@ -1,10 +1,10 @@
 # DotNetFence OutputGuard
 
-DotNetFenceComponents Copyright (c) 2026 All rights reserved.
+DotNetFence Components Copyright (c) 2026 All rights reserved.
 
 Non-streaming.
 
-OutputGuard is a free component. No license key, trial or activation is needed. See also DotNetFence RagGuard, Guardrails and AgentShield at DotNetFenceComponents.com.
+OutputGuard is a free component. No license key, trial or activation is needed. See also DotNetFence RagGuard, Guardrails and AgentShield at DotNetFence.com.
 
 Targets: .NET 8 and .NET 10. Namespace: `DotNetFence.OutputGuard`. The DI extension remains in `DotNetFence.OutputGuard.DependencyInjection` and is included in `DotNetFence.OutputGuard.dll`.
 
