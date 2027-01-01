@@ -1,4 +1,4 @@
-﻿// DotNetFence Components Copyright (c) 2026 All rights reserved.
+// DotNetFence Components Copyright (c) 2027 All rights reserved.
 using System.Security.Claims;
 using DotNetFence.OutputGuard;
 namespace Demo.Tests

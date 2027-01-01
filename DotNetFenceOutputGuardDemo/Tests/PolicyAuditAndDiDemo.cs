@@ -1,4 +1,4 @@
-﻿// DotNetFence Components Copyright (c) 2026 All rights reserved.
+// DotNetFence Components Copyright (c) 2027 All rights reserved.
 using DotNetFence.OutputGuard;
 using DotNetFence.OutputGuard.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection;

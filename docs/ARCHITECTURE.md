@@ -1,6 +1,6 @@
 # DotNetFence OutputGuard Architecture
 
-Copyright (c) 2026 DotNetFence. All rights reserved.
+Copyright (c) 2027 DotNetFence. All rights reserved.
 
 ## Design
 

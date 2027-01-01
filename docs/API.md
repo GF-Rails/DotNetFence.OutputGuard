@@ -1,6 +1,6 @@
 # DotNetFence OutputGuard API
 
-Copyright (c) 2026 DotNetFence. All rights reserved.
+Copyright (c) 2027 DotNetFence. All rights reserved.
 
 OutputGuard inspects a raw model response (plain text or JSON) after the model answers and before it is shown to a user or parsed into C# objects. It detects known patterns and reduces risk. It is deterministic and rule based, with no network calls during evaluation.
 
